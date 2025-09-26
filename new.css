@@ -1,0 +1,856 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+#page1{
+    height: 100vh;
+    width: 100%;
+    background-color: rgb(246, 246, 235);
+}
+#moving{
+    white-space: nowrap;
+    justify-content: space-evenly;
+    background-color: rgba(20, 157, 157, 0.947);
+    padding: 17px;
+    text-align: center;
+    align-items: center;
+    overflow-x: auto; 
+}
+#moving-text::-webkit-scrollbar{
+    display: none;
+}
+.moving1{
+    white-space: nowrap;
+    display: inline-block;
+    gap: 2rem;
+    align-items: center;
+    font-weight: bold;
+    animation: movingeffect 20s linear infinite;
+
+}
+#circle{
+    height: 6px;
+    width: 6px;
+    background-color:white;
+    border-radius: 50%;
+    display: inline-block;
+    margin: 0 30px;
+}
+.moving1 h1{
+    display: inline-block;
+    font-size: 0.8vw;
+    color: white;
+
+
+}
+@keyframes movingeffect {
+    from{
+        transform: translateX(0);
+    }
+    to{
+        transform: translateX(-100%);
+    }
+    
+}
+#navbar{
+    height: 100px;
+    background-color: rgb(246, 246, 235);
+    align-items: center;
+    padding: 5px 80px;
+    display: flex;
+    justify-content: flex-start;
+    z-index: 9999;
+    position: relative;
+}
+#navbar .focus:hover #newBox {
+  display: block;       
+}
+#navbar img{
+    width: 100px;
+    height: 70px;
+    object-fit: cover;
+    align-items: center;
+    justify-content: center;
+    bottom: 10px;
+}
+.focus #newBox{
+    background-color: white;
+    height: 400px;
+    left:0%;
+    top:90%;
+    width: 100%;
+    position: absolute;
+    z-index: 9999;
+    visibility: hidden;
+    pointer-events: auto;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+}
+#menu{
+    display: flex;
+    flex-direction: column;
+    height: 300px;
+    width: 100%;
+}
+#shop{
+    display: flex;
+    justify-content: space-between;
+    padding:  0.5vw 2vw;
+}
+.focus:hover #newBox {
+  display: block;      
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.item1 h1,.item2 h1,.item3 h1,.item4 h1{
+    font-size: 16px;
+    font-weight: lighter;
+}
+.focus2 #advice,.focus3 #clubs{
+    height: 450px;
+    width: 100%;
+    visibility: hidden;
+    pointer-events: auto;
+    opacity: 0;
+    position: absolute;
+    background-color: white;
+    top:90%;
+    left:0%;
+    padding:2vw 6vw;
+    pointer-events: auto;
+    display: flex;
+    flex-direction: row;
+    transform:translateY(10px);
+    transition: all 0.3s ease;
+}
+#navbar .focus,#navbar .focus2,#navbar .focus3{
+    text-decoration: none;
+    color:rgb(55, 54, 54);
+    margin: 0 20px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+#navbar .focus2{
+    display: inline-block;
+}
+.focus2:hover #advice,
+.focus2 #advice:hover {
+  opacity: 1;
+  transform: translateY(0);
+  visibility: visible;
+  pointer-events: auto;
+}
+.focus3:hover #clubs,
+.focus2 #clubs:hover {
+  opacity: 1;
+  transform: translateY(0);
+  visibility: visible;
+  pointer-events: auto;
+}
+#help,#club1{
+    width:30%;
+}
+#help h1,#club1 h1{
+    font-weight: lighter;
+    font-size: 1.2vw;
+    padding: 0.2vw;
+}
+#help h1:hover:not(:first-child),#club1 h1:hover:not(:first-child){
+    color:rgba(20, 157, 157, 0.947);
+}
+#help2,#club2{
+    width: 70%;
+    height: 400px;
+    display: inline-block;
+}
+#help2 img,#club2 img{
+    height: 400px;
+    width: 500px;
+    object-fit: cover;
+}
+.focus:hover #advice{
+    display:block;
+}
+.item1,.item2,.item3,.item4{
+    padding: 1vw 3vw;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    width: 30%;
+}
+
+#shop2 h1,#shop3 h1,#shop4 h1,#shop1 h1{
+    padding: 0.5vw;
+}
+.item1:hover,.item2:hover,.item3:hover,.item4:hover{
+    background-color: rgb(236, 229, 229);
+    color:rgba(20, 157, 157, 0.947);
+}
+.option{
+    height: 400px;
+    width: 70%;
+    position: absolute;
+    top:0%;
+    left:29%;
+    display: none;
+    color: black;
+}
+.item1:hover .option{
+    display: block;
+}
+#option2{
+    height: 400px;
+    width: 70%;
+    position: absolute;
+    top:0%;
+    background-color: white;
+    left:29%;
+    display: none;
+    color: black;
+}
+.item2:hover #option2{
+    display: block;
+}
+#blocks{
+    grid-template-columns: repeat(6,1fr);
+    display: grid;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2vw 2vw;
+    grid-gap: 2vw;
+}
+#option3{
+    height:400px;
+    width:70%;
+    color: black;
+    position: absolute;
+    top:0%;
+    background-color: white;
+    left:29%;
+    display: none;
+}
+.item3:hover #option3{
+    display: block;
+}
+#groups{
+    display: flex;
+    text-align: center;
+    padding: 2vw 2vw;
+    justify-content: start;
+    gap:3vw;
+}
+#groups img{
+    height: 100px;
+}
+#navbar a{
+      margin: 0 20px;
+      color:black;
+
+}
+#navbar .focus:active {
+      color: rgb(15, 130, 138);
+    }
+#icons{
+    padding-left: 80px;
+}
+.imageBlock1{
+   background-image: url("https://paleoridge.co.uk/cdn/shop/files/Paleo_Ridge_Home_Page_Background_1.png?v=1737465830&width=2000");
+   height: 550px;
+   width: 100%;
+   background-position : center;
+   background-size: cover;
+   text-align: end;
+   padding: 5vw 4vw;
+   color: white;
+   opacity: 0;
+   transition: opacity 0.3s ease-in;
+}
+#imageBlock{
+    z-index:1;
+}
+.imageBlock2{
+    background-image: url("https://paleoridge.co.uk/cdn/shop/files/Paleo_Ridge_Home_Page_Background_2_b6fa2fa3-c97b-4a63-8c24-b54eabd20332.png?v=1747993792&width=2000");
+}
+.imageBlock2,.imageBlock3{
+    position: absolute;
+    background-position: center;
+    background-size: cover;
+    height: 550px;
+    width: 100%;
+    left: 0%;
+    top:1.8%;
+    padding: 4vw 4vw;
+    color: white;
+    text-align: end;
+    opacity: 0;
+    transition: opacity 0.3s ease-in;
+}
+#page2 #right img{
+   height: 400px;
+   width: 100%;
+   object-fit: cover;
+}
+
+#controls{
+    position: absolute;
+    z-index: 1;
+    right: 5%;
+   top:7%;
+    display: flex;
+    gap:2vw;
+}
+#control,#control2,#control3{
+    height: 40px;
+    width: 40px;
+    border-radius: 50%;
+    text-align: center;
+    color: white;
+    font-weight: bold;
+    border: 1px solid white;
+    padding: 10px;
+    background-color: transparent ;
+}
+#control:hover,#control2:hover,#control3:hover{
+     box-shadow:0 4px 30px rgba(237, 234, 234, 0.5);
+}
+#control2{
+    right: 15%;
+}
+#control3{
+    right:5%;
+}
+
+.imageBlock1.show,.imageBlock2.show,.imageBlock3.show{
+    opacity: 1;
+}
+.imageBlock3{
+    background-image: url("https://paleoridge.co.uk/cdn/shop/files/Paleo_Ridge_Home_Page_Background_Launch_v2_c78ddb18-166f-4499-98f0-6dd60822ae85.png?v=1750768633&width=2000");
+    opacity: 0;
+}
+
+.imageBlock1 h1,.imageBlock2 h1,.imageBlock3 h1{
+ color: white;
+ font-size: 17px;
+}
+
+.imageBlock1 h2,.imageBlock2 h2,.imageBlock3 h2{
+    font-size: 85px;
+    padding: 2vw 0;
+}
+
+.imageBlock1 button,.imageBlock2 button,.imageBlock3 button{
+    border: 1px solid white;
+    color: black;
+    background-color: white;
+    border-radius: 50px;
+    padding:1vw 2vw;
+    font-size: 20px;
+    font-weight: bold;
+}
+#page2{
+    min-height: 100vh;
+    width: 100%;
+    padding: 0 10vw;
+    background-color: rgb(246, 246, 235);
+}
+#right{
+    width: 90%;
+    display: grid;
+    grid-gap: 60px;
+    grid-template-columns: repeat(2,1fr);
+}
+#right h6{
+    font-size: 60px;
+    color: rgb(26, 21, 21);
+}
+#right p{
+    font-size: 15px;
+    line-height: 1.5rem;
+    padding-top: 2vw;
+    color: rgb(34, 27, 27);
+    padding-bottom: 100px;
+}
+#page3{
+    min-height: 100vh;
+    background-color: rgb(246, 246, 235);
+    padding: 4vw 7vw;
+    width: 100%;
+}
+#image{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 20px;
+}
+#grid{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    grid-gap: 13px;
+}
+#dabba{
+    display: grid;
+    grid-gap: 15px
+}
+
+#imageRight{
+   
+    background-color: #441151e6;
+    height: 600px;
+    width: 630px;
+    border-radius: 10px;
+    overflow: hidden;
+    justify-content: space-between;
+    background-size: 100%;
+    transition: background-size 1s ease;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-image: url("https://paleoridge.co.uk/cdn/shop/files/Basset_Hound_Looking_up_Home_Page_Paleo_Ridge_4954bcc4-9dd9-480c-8217-89f03a1bbd2e.png?v=1726747095&width=1400");
+}
+#imageRight h3{
+    font-size: 34px;
+    color: white;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    padding:40px;
+}
+#imageRight:hover{
+   background-size: 110%;
+}
+#imageRight  button{
+    background-color: black;
+    color: white;
+    justify-content: center;
+    border: 1px solid black;
+    font-size: 14px;
+    padding: 14px 40px;
+    border-radius: 20px;
+    font-weight: bold;
+    text-align: center;
+    margin-left: 150px;
+}
+#imageLeft{
+    background-color:rgba(27, 170, 177, 0.925);
+    height: 300px;
+    width: 330px;
+    border-radius: 10px;
+}
+#imageLeft h3{
+    font-size: 34px;
+    color: white;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    padding:40px;
+
+}
+#imageLeft button{
+    background-color: black;
+    color: white;
+    justify-content: center;
+    border: 1px solid black;
+    font-size: 14px;
+    padding: 14px 40px;
+    border-radius: 20px;
+    font-weight: bold;
+    text-align: center;
+    margin-left: 100px;
+
+}
+#imageLeft2{
+    background-color: #133152;
+    height: 300px;
+    width: 330px;
+    border-radius: 10px;
+}
+#imageLeft2 h3{
+    font-size: 34px;
+    color: white;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    padding:40px;
+}
+#imageLeft2 button{
+    background-color: black;
+    color: white;
+    justify-content: center;
+    border: 1px solid black;
+    font-size: 14px;
+    padding: 14px 40px;
+    border-radius: 20px;
+    font-weight: bold;
+    text-align: center;
+    margin-left: 100px;
+}
+#imageLeft3{
+    background-color: rgb(54, 82, 25);
+    height: 280px;
+    width: 670px;
+    border-radius: 10px;
+}
+#imageLeft3 h3{
+    font-size: 34px;
+    color: white;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    padding:40px;
+    border-radius: 10px;
+}
+#imageLeft3 button{
+    background-color: black;
+    color: white;
+    justify-content: center;
+    border: 1px solid black;
+    font-size: 14px;
+    padding: 14px 40px;
+    border-radius: 20px;
+    font-weight: bold;
+    text-align: center;
+    margin-left: 220px;
+}
+#page4{
+    min-height: 100vh;
+    width: 100%;
+    background-color: rgb(246, 246, 235);
+    
+}
+.subscription{
+    height: 780px;
+    width: 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-image: url("https://paleoridge.co.uk/cdn/shop/files/Ridgeback_Subscription_image_Paleo_Ridge_2abf785f-c3f0-4d1c-b5e4-02848ed5dcb5.png?v=1726747744&width=3000");
+}
+#info{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: flex-end;
+    padding: 15vw 8vw;
+    color: white;
+}
+#info h1{
+    font-size: 15px;
+}
+#info h4{
+    font-size: 70px;
+}
+#info p{
+    width: 70%;
+    font-size: 16px;
+    font-weight: light;
+    padding-left:6vw;
+}
+#info button{
+    font-size: 20px;
+    border-radius: 30px;
+    padding: 1vw 2vw;
+    border: 1px solid white;
+    background-color: white;
+    font-weight: bold;
+
+}
+#page5{
+    min-height: 100vh;
+    background-color:rgb(246, 246, 235) ;
+}
+.savings{
+    padding: 6vw 6vw;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+.savings h1{
+    font-size: 6vw;
+    color: #000000db;
+}
+.savings h2{
+    font-size: 2vw;
+}
+.savings button{
+    font-size: 14px;
+    background-color: black;
+    color: white;
+    font-weight: bold;
+    width: 10%;
+    padding: 13px 22px;
+    border-radius: 22px;
+    border: 1px solid rgba(0, 0, 0, 0.3);
+}
+#selling-items{
+    width: 100%;
+    background-color: rgb(221, 221, 213);
+}
+#sale-heading{
+    padding: 3vw 6vw;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+
+}
+#selling-items h1{
+     font-size: 4vw;
+     color: rgb(47, 46, 46);
+}
+#selling-items p{
+    width: 60%;
+}
+#items{
+    padding: 3vw 4vw;
+    width: 100%;
+    display: grid;
+    grid-gap: 5px;
+    grid-template-columns: repeat(3,1fr);
+    
+}
+#items .item-1{
+    height:650px;
+    min-width: 400px;
+    align-items:center;
+    justify-content: center;
+    display: flex;
+    flex-direction: column;
+    gap: 1vw;
+
+}
+#items .item-1 img{
+    height: 400px;
+    width: 400px;
+    object-fit: cover;
+    
+}
+#items .item-1 h1{
+    font-size: 2vw;
+  
+}
+#items .item-1 p{
+    font-size: 1vw ;
+    width: 80%;
+    line-height: 24px;
+
+}
+#items .item-1 button{
+    font-size: 1vw;
+    color: white;
+    background-color: black;
+    border-radius: 40px;
+    border: 1px solid black;
+    padding: 1vw 2vw;
+    font-weight:bold;
+}
+#page6{
+    height: 100vh;
+    min-width: 100%;
+    background-color: rgb(246, 246, 235);
+    display:grid;
+    grid-template-columns: repeat(2,1fr);
+    padding: 8vw 4vw;
+
+}
+.p-left{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.p-left h1{
+    font-size: 5vw;
+    padding: 2vw 0;
+}
+.p-left p{
+    font-size: 1.2vw;
+    line-height: 23px;
+    font-weight: 200;
+}
+
+.p-right {
+  position: relative; 
+  width: 700px;
+  height: 600px;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 2px 2px 15px rgb(206, 204, 204), -2px -2px 10px rgb(157, 157, 159);
+}
+.p-right img{
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 9;
+}
+.boxDiv{
+    width:300px;
+    border-radius: 50%;
+    position: absolute;
+    transform: translate(-50%, -50%);
+    z-index: 12;
+    pointer-events: none;
+    display: none;
+}
+.minced-meat{
+    clip-path: circle(0px at 0 0);
+}
+#page7{
+    height: 100vh;
+    width: 100%;
+    background-position: center;
+    padding: 3vw 4vw;
+    background-size: cover;
+    display: grid;
+    grid-gap: 13px;
+    grid-template-columns: repeat(4,2fr);
+    background-image: url("https://paleoridge.co.uk/cdn/shop/files/Meat-banner.jpg?v=1725370107&width=1400");
+}
+#page7 h2{
+    font-size: 50px;
+    display: inline-block;
+}
+.hotspot1,.hotspot2,.hotspot3{
+   display: flex;
+   flex-direction: row;
+   align-items: center;
+   justify-content: center;
+   top:0%;
+   padding-bottom:20vw;
+   gap: 8px;
+}
+.para {
+    background-color: rgba(230, 224, 224, 0.771);
+    font-size: 16px;
+    padding: 4vw 2vw;
+    border-radius: 20px;
+    line-height: 30px;
+    opacity: 0;
+    transition: all 0.2s ease;
+}
+.fav{ 
+    border-radius: 50%;
+    background-color:#fcfbfbd4;
+    height: 50px;
+    width: 50px;
+    padding: 1vw;
+    box-shadow: 10px 10px 30px rgba(249, 246, 246, 0.442);
+    animation: shadowMove 2s infinite;
+    transition: all 1s ease;
+}
+@keyframes shadowMove {
+    0%, 100% {
+    box-shadow: 0 0 20px 0px rgba(146, 145, 145, 0.948);
+  }
+  50% {
+    box-shadow: 0 0 50px 25px rgba(66, 65, 65, 0.892);
+  }
+}
+
+.hotspot2{
+    padding-bottom:9vw;
+}
+
+#signUp{
+    height: 60vh;
+    background-color: rgba(230, 224, 224, 0.771);
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding:6vw 0;
+}
+#signUp h1{
+    font-size: 3vw;
+    padding:2vw 0;
+}
+#signUp h2{
+    font-size: 1vw;
+    font-weight: 400;
+    padding:2vw 0;
+}
+#email{
+    padding: 2vw 0;
+    gap:30px;
+    display: flex;
+    justify-content: center;
+}
+#email button{
+    font-size: 15px;
+    color: white;
+    font-weight: bolder;
+    background-color: black;
+    padding: 1vw 2vw;
+    border: 1px solid black;
+    border-radius: 3vw;
+}
+#email input,#signIn input{
+    border: 1px solid rgba(145, 137, 137, 0.34);
+    font-size: 16px;
+    padding: 1vw 3vw;
+    background-color: transparent;
+    color: #5b5555;
+    border-radius: 5px;
+    outline: none;
+}
+#email input:focus,#signIn input:focus{
+    border: 2px solid black;
+}
+#footer {
+    height: 400px;
+    background-color: rgba(255, 255, 255, 0.767);
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    grid-gap: 4vw;
+    padding: 4vw 5vw;
+}
+#signIn p,#reviews h1,#address p,#privacy h1{
+    font-weight: 400;
+    font-size: 15px;
+    padding: 1.2vw 0;
+}
+#reviews h1{
+    line-height: 4px;
+    color: rgb(67, 65, 65);
+}
+#address h1{
+    font-size: 18px;
+}
+#address p{
+    width:30%;
+}
+#privacy h1{
+    line-height: 7px;
+    position: relative;
+}
+#privacy h1::after{
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 15%;
+    width: 60%;
+    height: 1px;
+    background: black;
+    transition: width 0.5s ease;
+}
+#privacy h1:hover::after{
+    width:0%;
+}
+#privacy button,#address button{
+    color: white;
+    background-color: rgb(67, 31, 212);
+    border: 1px solid rgb(67, 31, 212);
+    border-radius: 27px;
+    font-size: 17px;
+    padding: 1vw 2vw;
+}
+#privacy button:hover,#address button:hover{
+    background-color: rgba(67, 31, 212, 0.931);
+}
